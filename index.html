@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="fi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f5f7f5">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="Apuri">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="styles.css">
+  <title>Apuri</title>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand"><div class="brand-mark">✦</div><span>Apuri</span></div>
+      <button class="icon-button" aria-label="Asetukset" title="Asetukset">⚙</button>
+    </header>
+
+    <main>
+      <section class="view active" id="view-home">
+        <div class="greeting compact-greeting">
+          <div><p class="eyebrow" id="today-label">OMA ARJEN KOMENTOKESKUS</p><h1>Hei, tervetuloa.</h1><p class="muted">Päivän tärkeimmät asiat.</p></div>
+          <div class="weather-icon">✦</div>
+        </div>
+
+        <div class="dashboard-grid">
+          <article class="dashboard-card car-dashboard">
+            <div class="dashboard-card-head"><span class="eyebrow">VOLKSWAGEN ID.3</span><span class="status-dot"></span></div>
+            <div class="dashboard-main"><div><strong class="dashboard-value">—</strong><span class="dashboard-caption">Akku ei yhdistetty</span></div><span class="dashboard-emoji">🚘</span></div>
+            <div class="progress-track"><div class="progress-fill" style="width:0%"></div></div>
+            <div class="dashboard-foot"><span>Tavoite</span><strong id="home-target">80 %</strong></div>
+            <button class="mini-action" data-go="car">Latauksen tiedot <span>→</span></button>
+          </article>
+
+          <article class="dashboard-card lights-dashboard">
+            <div class="dashboard-card-head"><span class="eyebrow">PHILIPS HUE</span><span class="bridge-state"><i></i> Kotona</span></div>
+            <div class="dashboard-main"><div><strong class="dashboard-value" id="lights-count">3 / 5</strong><span class="dashboard-caption">valoa päällä · demo</span></div><span class="dashboard-emoji">💡</span></div>
+            <div class="light-status-list"><span><i class="room-dot on"></i> Olohuone</span><span><i class="room-dot on"></i> Keittiö</span><span><i class="room-dot"></i> Makuuhuone</span></div>
+            <button class="mini-action" data-go="lights">Valojen ohjaus <span>→</span></button>
+          </article>
+
+          <article class="dashboard-card agenda-dashboard">
+            <div class="section-heading"><h2>Tänään</h2><button class="text-button" data-go="week">Viikko →</button></div>
+            <div class="compact-agenda"><div><time>08.00</time><span><b>Työpäivä</b><small>Kalenterimerkintä</small></span></div><div><time>16.00</time><span><b>Päiväkodista haku</b><small>Muista vaihtovaatteet</small></span></div></div>
+          </article>
+
+          <article class="dashboard-card tasks-dashboard">
+            <div class="section-heading"><h2>Tehtävät</h2><button class="text-button" data-go="tasks">Avaa →</button></div>
+            <div class="task-summary"><strong>3</strong><span>avointa tehtävää tänään</span></div>
+            <p class="dashboard-note">Päiväkodin viesti · Auton huolto · Ostoslista</p>
+          </article>
+        </div>
+
+        <section class="section home-approvals">
+          <div class="section-heading"><h2>Odottaa hyväksyntää</h2><span class="pill amber" id="pending-count">2 odottaa</span></div>
+          <article class="approval-compact"><div class="card-icon green">🛒</div><div class="card-title"><strong>Ruokatilaus</strong><span>32 tuotetta · 86,40 €</span></div><span class="pill amber" id="order-status">Tarkista</span><button class="small-approve" id="approve-order">Hyväksy</button><button class="small-edit" id="edit-order">Muokkaa</button></article>
+          <article class="approval-compact"><div class="card-icon blue">✉</div><div class="card-title"><strong>Sähköpostiluonnos</strong><span>Vastaus päiväkodin viestiin</span></div><span class="pill amber" id="email-status">Tarkista</span><button class="small-approve" id="approve-email">Hyväksy</button><button class="small-edit" id="edit-email">Avaa</button></article>
+          <p class="fineprint" id="order-note">Demotilaus – ei yhteyttä S-kauppoihin.</p><p class="fineprint" id="email-note">Viestiä ei lähetetä tässä prototyypissä.</p>
+        </section>
+        <div class="empty-note">Apuri kokoaa auton, kodin valot, kalenterin ja tehtävät samaan näkymään. Näytetyt tiedot ja ohjaukset ovat vielä esimerkkejä.</div>
+      </section>
+
+      <section class="view" id="view-week">
+        <div class="page-heading"><p class="eyebrow">KOKONAISKUVA</p><h1>Viikko</h1><p class="muted">Menot, muistutukset ja tärkeät päivät samassa paikassa.</p></div>
+        <div class="week-list">
+          <article class="day-card"><div class="day-date"><b>MA</b><strong>22</strong></div><div><strong>Työpäivä</strong><span>Päiväkotihaku · Treeni</span></div></article>
+          <article class="day-card"><div class="day-date"><b>TI</b><strong>23</strong></div><div><strong>Ruokatilaus</strong><span>Kauppatoimitus</span></div></article>
+          <article class="day-card"><div class="day-date"><b>KE</b><strong>24</strong></div><div><strong>Jouluaaton valmistelut</strong><span>Perheen yhteistä aikaa</span></div></article>
+          <article class="day-card"><div class="day-date"><b>TO</b><strong>25</strong></div><div><strong>Joulupäivä</strong><span>Ei aikataulutettuja tehtäviä</span></div></article>
+          <article class="day-card"><div class="day-date"><b>PE</b><strong>26</strong></div><div><strong>Viikon yhteenveto</strong><span>Tarkista ensi viikon menot</span></div></article>
+        </div>
+        <div class="empty-note">Kalenteriyhteys lisätään myöhemmässä vaiheessa. Nämä ovat esimerkkimerkintöjä.</div>
+      </section>
+
+      <section class="view" id="view-tasks">
+        <div class="page-heading"><p class="eyebrow">PIDÄ LANGAT KÄSISSÄ</p><h1>Tehtävät</h1><p class="muted">Pienet asiat pois mielestä ja näkyviin.</p></div>
+        <div class="task-progress"><div><strong id="task-count">0 / 3 tehty</strong><span>Hyvä eteneminen alkaa yhdestä asiasta.</span></div><div class="round-check">✓</div></div>
+        <div class="task-list">
+          <label class="task-row"><input type="checkbox"><span><strong>Tarkista päiväkodin viesti</strong><small>Perhe · Tänään</small></span></label>
+          <label class="task-row"><input type="checkbox"><span><strong>Varaa aika auton huoltoon</strong><small>Koti · Tällä viikolla</small></span></label>
+          <label class="task-row"><input type="checkbox"><span><strong>Täydennä viikon ostoslista</strong><small>Kauppa · Tällä viikolla</small></span></label>
+        </div>
+        <button class="button secondary full" id="add-task">＋ Lisää tehtävä</button>
+        <div class="empty-note">Myöhemmin mukaan tulevat kodin huollot, laskut, opiskelu ja muut pidemmän aikavälin asiat.</div>
+      </section>
+
+      <section class="view" id="view-approvals">
+        <div class="page-heading"><p class="eyebrow">SINÄ PÄÄTÄT</p><h1>Hyväksynnät</h1><p class="muted">Apuri valmistelee. Sinä hyväksyt ennen kuin mitään lähetetään tai tilataan.</p></div>
+        <article class="action-card">
+          <div class="card-top"><div class="card-icon green">🛒</div><div class="card-title"><strong>Ruokatilaus</strong><span>4 päivää · 32 tuotetta</span></div><span class="pill amber" id="order-status-2">Tarkista</span></div>
+          <div class="price">86,40 <small>€</small></div><div class="button-row"><button class="button primary" id="approve-order-2">Hyväksy</button><button class="button secondary" id="edit-order-2">Muokkaa</button></div>
+        </article>
+        <article class="action-card">
+          <div class="card-top"><div class="card-icon blue">✉</div><div class="card-title"><strong>Päiväkodin sähköpostivastaus</strong><span>Luonnos tarkistettavaksi</span></div></div><button class="button primary full" id="approve-email-2">Hyväksy luonnos</button>
+        </article>
+        <div class="empty-note">Hyväksyntä tässä versiossa muuttaa vain demotilaa. Se ei tee oikeita tilauksia tai lähetä viestejä.</div>
+      </section>
+
+      <section class="view" id="view-lights">
+        <div class="page-heading"><p class="eyebrow">KODIN VALAISTUS</p><h1>Valot</h1><p class="muted">Philips Hue · Ohjaus kotiverkossa Hue Bridgen kautta.</p></div>
+        <div class="dashboard-card lights-dashboard lights-detail-card">
+          <div class="dashboard-card-head"><span class="eyebrow">HUONEET</span><span class="bridge-state"><i></i> Bridge · demo</span></div>
+          <div class="light-room"><span><i class="room-dot on"></i> Olohuone</span><button class="switch on" data-light="living" aria-label="Olohuoneen valot päälle tai pois"><i></i></button></div>
+          <div class="light-room"><span><i class="room-dot on"></i> Keittiö</span><button class="switch on" data-light="kitchen" aria-label="Keittiön valot päälle tai pois"><i></i></button></div>
+          <div class="light-room"><span><i class="room-dot"></i> Makuuhuone</span><button class="switch" data-light="bedroom" aria-label="Makuuhuoneen valot päälle tai pois"><i></i></button></div>
+          <div class="light-controls"><label for="home-brightness">Kirkkaus</label><input id="home-brightness" type="range" min="1" max="100" value="75"><strong id="brightness-value">75%</strong></div>
+          <div class="scene-row"><button class="scene-chip selected" data-scene="Päivä">Päivä</button><button class="scene-chip" data-scene="Ilta">Ilta</button><button class="scene-chip" data-scene="Yö">Yö</button><button class="all-off" id="lights-off">Kaikki pois</button></div>
+        </div>
+        <div class="empty-note">Tässä versiossa valokytkimet ovat demotoimintoja. Hue Bridge -yhteys toteutetaan erikseen kotiverkkoon.</div>
+      </section>
+
+      <section class="view" id="view-car">
+        <div class="page-heading"><p class="eyebrow">LATAUKSEN SEURANTA</p><h1>Auton lataus</h1><p class="muted">Volkswagen ID.3 · Tavoite mukautuu ajotarpeeseen.</p></div>
+        <div class="car-panel">
+          <div class="car-hero"><div><span class="eyebrow">VOLKSWAGEN ID.3</span><h2>Oma auto</h2><span class="pill neutral">Ei yhdistetty</span></div><div class="car-emoji big">🚘</div></div>
+          <div class="battery-number"><strong>—</strong><span>Nykyinen varaustaso näkyy, kun autoyhteys on toteutettu.</span></div>
+          <div class="progress-track"><div class="progress-fill" style="width:0%"></div></div>
+          <div class="target-row"><label for="charge-target">Tavoitelataus</label><strong id="target-value">80 %</strong></div>
+          <input type="range" min="40" max="100" step="5" value="80" id="charge-target">
+          <div class="range-labels"><span>40 %</span><span>100 %</span></div>
+          <div class="target-presets"><button data-target="60">60 %</button><button data-target="70">70 %</button><button class="selected" data-target="80">80 %</button><button data-target="90">90 %</button><button data-target="100">100 %</button></div>
+        </div>
+        <div class="metric-grid">
+          <div class="metric-card"><span>Latauksen keskihinta</span><strong>— <small>€/kWh</small></strong><small>Odottaa hintadataa</small></div>
+          <div class="metric-card"><span>Latauksen kustannus</span><strong>— <small>€</small></strong><small>Odottaa lataustietoja</small></div>
+          <div class="metric-card"><span>Ladattu energia</span><strong>— <small>kWh</small></strong><small>Ei vielä mittausta</small></div>
+          <div class="metric-card"><span>Seuraava tavoite</span><strong id="target-metric">80 %</strong><small>Oletustavoite</small></div>
+        </div>
+        <div class="insight-card"><div class="insight-icon">✧</div><p><strong>Apurin periaate:</strong> lataus alkaa, kun kytket auton. Apuri seuraa toteutunutta sähkön hintaa ja kustannusta sekä auttaa valitsemaan sopivan tavoitevarauksen.</p></div>
+        <div class="empty-note">Tämä on käyttöliittymän prototyyppi. Auton, matkalaturin ja sähkönhintojen yhteydet rakennetaan ja testataan erikseen.</div>
+      </section>
+    </main>
+
+    <nav class="bottom-nav" aria-label="Päänavigaatio">
+      <button class="nav-item active" data-view="home"><span>⌂</span><small>Koti</small></button>
+      <button class="nav-item" data-view="week"><span>▦</span><small>Viikko</small></button>
+      <button class="nav-item" data-view="tasks"><span>✓</span><small>Tehtävät</small></button>
+      <button class="nav-item" data-view="approvals"><span>◷</span><small>Hyväksynnät</small><i class="nav-dot"></i></button>
+      <button class="nav-item" data-view="car"><span>↯</span><small>Auto</small></button>
+      <button class="nav-item" data-view="lights"><span>☼</span><small>Valot</small></button>
+    </nav>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>

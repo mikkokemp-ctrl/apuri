@@ -1,0 +1,10 @@
+{
+  "name": "Apuri",
+  "short_name": "Apuri",
+  "description": "Henkilökohtainen arjen komentokeskus",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#f4f6f4",
+  "theme_color": "#f4f6f4",
+  "icons": []
+}
